@@ -1,0 +1,164 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    🏰 MEDIEVAL KINGDOM FLASK APP - QUICK START 🏰              ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+STEP 1: Install Python Dependencies
+─────────────────────────────────────
+Open PowerShell/Command Prompt in this directory and run:
+
+    pip install -r requirements.txt
+
+Expected packages to install:
+  - Flask 2.3.0
+  - mysql-connector-python 8.0.33
+  - python-dotenv 1.0.0
+
+
+STEP 2: Set Up MySQL Database
+─────────────────────────────
+Open MySQL Command Prompt or MySQL Workbench:
+
+Option A - Command Line:
+    mysql -u root -p < main.sql
+
+Option B - Inside MySQL Shell:
+    mysql -u root -p
+    mysql> source main.sql;
+
+Option C - Using MySQL Workbench:
+    - Open main.sql file
+    - Execute all statements
+
+
+STEP 3: Create the Kingdoms Table
+──────────────────────────────────
+After importing main.sql, run this to create the kingdoms table for the Flask app:
+
+    mysql -u root -p MedievalKingdom < create_kingdoms_table.sql
+
+OR manually run the SQL commands in create_kingdoms_table.sql
+
+
+STEP 4: Configure Database Connection (if needed)
+────────────────────────────────────────────────
+Edit app.py line 9-14 if your MySQL credentials are different:
+
+    db_config = {
+        'host': 'localhost',
+        'user': 'root',
+        'password': '',  # Change if you have a MySQL password
+        'database': 'MedievalKingdom'
+    }
+
+
+STEP 5: Run the Flask Application
+──────────────────────────────────
+In PowerShell/Command Prompt, run:
+
+    python app.py
+
+You should see output like:
+    * Running on http://127.0.0.1:5000
+    * Press CTRL+C to quit
+
+If you see this, success! 🎉
+
+
+STEP 6: Open the Application
+────────────────────────────
+Open your web browser and go to:
+
+    http://localhost:5000
+
+You should see the Medieval Kingdom Dashboard!
+
+
+TROUBLESHOOTING
+───────────────
+
+Q: "Connection refused" Error
+A: Check that MySQL Server is running
+   Windows: Start MySQL Service from Services panel
+   Or: mysql.server start (Mac)
+
+Q: "ModuleNotFoundError: No module named 'flask'"
+A: Run: pip install -r requirements.txt
+
+Q: "Port 5000 already in use"
+A: Edit app.py last line and change 5000 to 5001:
+   app.run(debug=True, host='localhost', port=5001)
+
+Q: "Table 'MedievalKingdom.kingdoms' doesn't exist"
+A: The app creates it automatically on startup, or run: mysql -u root -p MedievalKingdom < create_kingdoms_table.sql
+
+Q: Can't connect to MySQL
+A: Verify credentials in app.py db_config match your MySQL setup
+   Default is usually: user='root', password=''
+
+
+FEATURES AVAILABLE
+──────────────────
+
+✓ Dashboard - View statistics about all kingdoms
+✓ List Kingdoms - See all kingdoms in a table
+✓ Search - Filter kingdoms by name (real-time)
+✓ Region Filter - Filter by region with dropdown
+✓ Add Kingdom - Create new kingdom with form
+✓ Edit Kingdom - Update existing kingdom details
+✓ Delete Kingdom - Remove kingdoms from database
+✓ Medieval Styling - Beautiful parchment theme
+✓ Responsive Design - Works on desktop and mobile
+
+
+FILE STRUCTURE
+──────────────
+
+app.py                    → Main Flask application
+requirements.txt          → Python package list
+create_kingdoms_table.sql → SQL to create kingdoms table
+.env.example             → Environment variables template
+templates/
+  ├── base.html          → Base layout with styling
+  ├── index.html         → Dashboard page
+  ├── kingdoms.html      → List/Search page
+  ├── kingdom_form.html  → Add/Edit form
+  ├── 404.html           → 404 error page
+  └── 500.html           → 500 error page
+
+
+ROUTES
+──────
+
+GET  /                    → Dashboard
+GET  /kingdoms            → List kingdoms (with search/filter)
+GET  /kingdom/add         → Show add form
+POST /kingdom/add         → Create kingdom
+GET  /kingdom/edit/<id>   → Show edit form
+POST /kingdom/edit/<id>   → Update kingdom
+POST /kingdom/delete/<id> → Delete kingdom
+
+
+NEXT STEPS
+──────────
+
+1. ✓ Install dependencies
+2. ✓ Set up MySQL database
+3. ✓ Create kingdoms table
+4. ✓ Configure database connection
+5. ✓ Run Flask app
+6. ✓ Open http://localhost:5000
+7. Add some kingdoms and explore!
+
+
+SUPPORT
+───────
+
+For detailed information, see FLASK_SETUP.md
+
+For configuration help, see .env.example
+
+Any issues? Check the error message and refer to TROUBLESHOOTING above.
+
+
+Happy ruling! 👑⚔️🏰
+
