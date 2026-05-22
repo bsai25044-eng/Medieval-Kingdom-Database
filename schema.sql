@@ -1,33 +1,4 @@
 
--- if we put constraint on date that it can't exceed current date, that's not gonna make sense because current date is way too modern
--- and isn't the medieval era.
--- we can't hardcode the boundaries either bcz we're assuming as per the scenario that we are in that time period
--- so it logically doesn't make sense to know when the medieval era would end
--- SO WE LEAVE THIS TO THE ADMINISTRATOR TO MAKE SURE NO WEIRD DATES ARE ENTERED
-
--- INT can hold upto 2.1 billion FARTHINGS (int is 4 bytes)
--- Since FARTHINGS is the smallest unit possible, we should use BIGINT for cumulative stuff
--- like total taxes and land deeds
-
--- CIRCULAR DEPENDENCY BETWEEN LORDS AND PEOPLE TABLES:
--- Lords reference back to People through person_id, and People reference Lords through lord_id which tells the lord they serve
--- Everybody except the king must have a lord above them, like a regional supervisor, but since the king is the supreme leader in a kingdom, he has no lord above him.
--- This creates some issues, mainly in insertions and deletion
--- For instance, we can't insert a lord without him being a person first, and we can't insert a person without them having a supervising lord
--- So, to tackle this issue, and keeping in mind the practical fact that the king comes under nobody, we allow the king to have a NULL lord
--- This way, the insertions can be made smoothly if done in a heirarchical order, meaning we insert the king first, then the lords, then the commoners, and so on.
--- Each lord must be added to the lords table before any people under him can be added, since they are to refer back to him through lord_id
--- Furthermore, deletion of a row from either the lords table or the people table has to be thought through because they both reference each 
-       -- other, so if we try deleting a lord, all the people that come under him, they can't exist, as we made it mandatory for them to 
-       -- come under a lord. It prevents the deletion of a lord until any one person comes under his jurisdiction. 
-       -- And if you try deleting a person who is a lord, it will again prevent the deletion because the lord is referring back to that person_id,
-       -- so the person can't be deleted. 
--- In theory, this seems like a problem, and it is, in certain contexts. 
--- But in practice, it makes perfect sense, for logical and practical reasons:
--- When a lord dies, the seat still persists, you do not erase the lordship because the current lord died, you simply appoint a new lord. 
--- Thus, the design preventing a lord from deletion is exactly what we need. 
--- ON UPDATE CASCADE allows the lord_id in the Lords table to be updated if the corresponding person_id changes, which it shouldn't, but it's there just in case.
--- ON UPDATE CASCADE allows the lord_id in the People table to be updated if the corresponding lord_id changes. 
 
 
 -- ==================================================== PEOPLE ====================================================
